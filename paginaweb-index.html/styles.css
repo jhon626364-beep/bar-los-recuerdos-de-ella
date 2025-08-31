@@ -1,0 +1,224 @@
+html {
+  scroll-behavior: smooth;
+}
+
+/* Tipografía y fondo */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    background: url("portada1.jpg") no-repeat center center fixed;
+    background-size: cover; 
+}
+
+/* Rectángulo blanco tipo banner */
+.banner-rect {
+    background-color: #5021d1;
+    color: black;
+    text-align: center;
+    padding: 8px 12px;
+    margin: 15px 0;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+
+    display: flex;              /* 👈 ponemos flexbox */
+    align-items: center;        /* centra verticalmente */
+    justify-content: center;    /* centra horizontalmente */
+    gap: 15px;                  /* espacio entre logo y texto */
+}
+
+.logo {
+    width: 90px;  /* ajusta tamaño del logo */
+    height: auto;
+}
+/* Encabezado */
+header {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-align: center;
+    padding: 20px;
+    background-color: rgba(0,0,0,0.7);
+}
+
+h1 {
+    font-size: 2.5em;
+    margin: 10px 0;
+}
+
+h2 {
+    font-size: 1.2em;
+    font-weight: normal;
+}
+
+h3 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+/* Menú */
+nav {
+    margin-top: 20px;
+    position: relative;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 2em;
+    color: #fff;
+    cursor: pointer;
+    background: rgba(0,0,0,0.8);
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    background-color: rgba(0,0,0,0.8);
+    border-radius: 8px;
+}
+
+.menu li {
+    position: relative;
+}
+
+.menu a {
+    display: block;
+    padding: 12px 18px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.menu a:hover {
+    background: #a0522d;
+    border-radius: 5px;
+}
+
+/* Submenú */
+.submenu {
+    display: none;
+    position: absolute;
+    background-color: rgba(0,0,0,0.9);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    top: 100%;
+    left: 0;
+    border-radius: 8px;
+    min-width: 150px;
+}
+
+.submenu li a {
+    padding: 10px 15px;
+    font-weight: normal;
+}
+
+.menu li:hover .submenu {
+    display: block;
+}
+
+/* Contenido */
+main {
+    padding: 40px;
+    text-align: center;
+}
+
+.menu-seccion h3 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+/* Galería */
+.galeria {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.galeria img {
+    width: 250px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    transition: transform 0.3s ease;
+}
+
+.galeria img:hover {
+    transform: scale(1.05);
+}
+
+.btn-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #a0522d;   /* color marrón elegante */
+    color: #fff;
+    padding: 12px 15px;
+    border-radius: 50%;
+    font-size: 20px;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    display: none; /* Oculto al inicio */
+    transition: 0.3s ease;
+    z-index: 1000;
+}
+
+.btn-top:hover {
+    background: #7a3e1d;
+}
+
+/* Pie */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: rgba(0,0,0,0.8);
+    font-size: 0.9em;
+}
+
+p1 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: larger;
+}
+
+p2 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: large;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+    .menu {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        text-align: left;
+    }
+
+    .menu li {
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .menu.active {
+        display: flex;
+        margin-top: 10px;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin: 0 auto;
+    }
+
+    .galeria img {
+        width: 90%;
+        height: auto;
+    }
+}
